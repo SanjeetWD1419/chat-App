@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Chat App</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Socket.io client CDN -->
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chat Application</h1>
+    </header>
+
+    <main>
+      <section id="join-area" class="card">
+        <h2>Join a Room</h2>
+        <input id="username" placeholder="Username" />
+        <input id="room" placeholder="Room name" />
+        <div class="row">
+          <button id="btnJoin">Join</button>
+          <button id="btnCreateJoin">Create & Join</button>
+        </div>
+        <p id="join-msg" class="muted"></p>
+      </section>
+
+      <section id="chat-area" class="card hidden">
+        <div class="meta">
+          <div>
+            <strong>Room:</strong> <span id="room-name"></span>
+          </div>
+          <div>
+            <strong>Users:</strong>
+            <ul id="users" class="inline-list"></ul>
+          </div>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="msg-form" class="row">
+          <input id="msg-input" autocomplete="off" placeholder="Type a message..." />
+          <button type="submit">Send</button>
+        </form>
+
+        <button id="btnLeave" class="danger">Leave Room</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
